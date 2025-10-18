@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome Importmap Bug Test</title>
+    <script type="importmap">
+    {
+        "scopes": {
+            "/scope/vue2/": {
+                "vue": "/deps/vue2.js"
+            },
+            "/scope/": {
+                "vue": "/deps/vue3.js"
+            }
+        }
+    }
+    </script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .result {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .error {
+            color: red;
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .success {
+            color: green;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Chrome Importmap Scopes Test</h1>
+    <div id="results">
+        <div class="result">
+            <strong>test1.js (from /scope/vue2/)</strong><br>
+            Expected: <code>vue2</code><br>
+            Actual: <code id="version1"></code>
+            <span id="status1"></span>
+        </div>
+        <div class="result">
+            <strong>test2.js (from /scope/)</strong><br>
+            Expected: <code>vue3</code><br>
+            Actual: <code id="version2"></code>
+            <span id="status2"></span>
+        </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+</html>
